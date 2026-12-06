@@ -1,4 +1,6 @@
-"""Shared CSV schemas for lit-review-v2 project files."""
+"""Shared CSV schemas and controlled vocabularies for lit-review-v2 project files."""
+
+from __future__ import annotations
 
 CSV_SCHEMAS = {
     "screening.csv": [
@@ -59,4 +61,86 @@ CSV_SCHEMAS = {
 }
 
 OPTIONAL_FILES = ("bibliometrics.csv",)
+DERIVED_FILES = ("reference_map.csv", "claim_confidence.csv", "coverage_audit.csv")
 REQUIRED_FILES = tuple(name for name in CSV_SCHEMAS if name not in OPTIONAL_FILES) + ("metadata.json", "review_draft.md")
+
+# Controlled vocabularies shared by lint and documentation.
+# Legacy aliases (e.g. "higher" alongside "high") are accepted so older projects continue to validate.
+ENUM_SCHEMAS: dict[str, dict[str, set[str]]] = {
+    "screening.csv": {
+        "pass_a_decision": {"keep", "exclude"},
+        "pass_b_decision": {"keep", "exclude", "not_applicable"},
+        "final_decision": {"keep", "exclude"},
+        "full_text_status": {
+            "full_text",
+            "partial_text",
+            "abstract_only",
+            "metadata_only",
+            "not_checked",
+        },
+        "version_relation": {
+            "independent",
+            "primary_version",
+            "preprint_of_published",
+            "conference_precursor",
+            "extended_journal_version",
+            "duplicate",
+        },
+    },
+    "evidence_table.csv": {
+        "evidence_strength": {"strong", "partial"},
+        "methodological_quality": {"high", "higher", "moderate", "low", "unclear"},
+        "evidence_direction": {"supportive", "mixed", "contradictory", "inconclusive", "neutral"},
+        "comparison_validity": {"comparable", "partially_comparable", "not_comparable"},
+    },
+    "reference_map.csv": {
+        "evidence_strength": {"strong", "partial"},
+        "methodological_quality": {"high", "higher", "moderate", "low", "unclear"},
+    },
+    "claim_registry.csv": {
+        "claim_type": {
+            "route",
+            "comparison",
+            "conflict",
+            "boundary",
+            "limitation",
+            "coverage",
+            "safety",
+            "methodological",
+            "other",
+        },
+        "confidence": {"high", "higher", "moderate", "low"},
+        "partial_dependency": {"none", "low", "medium", "moderate", "high"},
+    },
+    "claim_confidence.csv": {
+        "confidence": {"high", "higher", "moderate", "low"},
+        "partial_dependency": {"none", "low", "medium", "moderate", "high"},
+    },
+    "search_log.csv": {
+        "search_mode": {"targeted", "systematic"},
+    },
+    "comparison_matrix.csv": {
+        "extra_data_comparable": {"yes", "no", "partially", "unclear", "not_applicable"},
+        "model_scale_comparable": {"yes", "no", "partially", "unclear", "not_applicable"},
+        "comparison_validity": {"comparable", "partially_comparable", "not_comparable"},
+    },
+    "conflict_matrix.csv": {
+        "comparison_validity": {"comparable", "partially_comparable", "not_comparable"},
+        "confidence": {"high", "higher", "moderate", "low"},
+    },
+    "evidence_matrix_by_route.csv": {
+        "confidence": {"high", "higher", "moderate", "low"},
+    },
+    "bibliometrics.csv": {
+        "venue_type": {
+            "journal",
+            "conference",
+            "workshop",
+            "conference/workshop",
+            "book_chapter",
+            "preprint",
+            "other",
+        },
+        "bibliometric_status": {"verified", "partial", "not_verified", "not_applicable"},
+    },
+}
