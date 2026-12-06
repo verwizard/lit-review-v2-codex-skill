@@ -267,6 +267,8 @@ def check_ref_column_group(
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_dir")
     parser.add_argument("--output", help="Report path; defaults to review_lint_report.json in the project")

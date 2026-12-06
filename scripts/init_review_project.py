@@ -115,6 +115,8 @@ def build_metadata(args: argparse.Namespace) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     args = parse_args(argv)
     if args.start_year > args.end_year:
         raise SystemExit("--start-year must be <= --end-year")

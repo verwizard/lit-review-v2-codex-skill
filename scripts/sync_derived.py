@@ -304,6 +304,8 @@ def update_metadata_counts(
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_dir", help="Path to the lit-review-v2 project directory")
     parser.add_argument(

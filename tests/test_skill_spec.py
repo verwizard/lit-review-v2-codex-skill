@@ -62,7 +62,10 @@ class SkillSpecTests(unittest.TestCase):
         name = fm.get("name", "")
         self.assertTrue(1 <= len(name) <= 64)
         self.assertRegex(name, r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-        self.assertEqual(name, PACKAGE_ROOT.name)
+        self.assertTrue(
+            PACKAGE_ROOT.name == name or PACKAGE_ROOT.name.startswith(f"{name}-"),
+            f"Directory '{PACKAGE_ROOT.name}' should match skill name '{name}' (or repo checkout '{name}-*')",
+        )
 
         desc = fm.get("description", "")
         self.assertTrue(1 <= len(desc) <= 1024)
